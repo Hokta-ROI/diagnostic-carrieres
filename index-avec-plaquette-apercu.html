@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://diagnostic-hokta.netlify.app/#usages -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=b0bc700f-205e-459c-b562-8e84a5a02030
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic drone carrière – HOKTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+/* VOICE: outil de rendez-vous, sobre et net, comme une fiche d'audit de site.
+   IDEA: le carnet d'audit d'un exploitant : on coche, on chiffre, le total monte.
+   PICTURE: le panneau de résultat (total actuel, externe / interne, barres par domaine) toujours visible.
+   COLOUR and TYPE: charte HOKTA, Encre Noire #08202D, Tomate #EC6753, Albâtre #ECEDE9 ; Outfit.
+   LAYOUT: résultat en tête, puis 7 domaines dépliables, une ligne par usage. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ECEDE9,#08202D);--card:light-dark(#FBFBF8,#0E2C3D);--ink:light-dark(#08202D,#ECEDE9);
+--soft:light-dark(#4A5A66,#A9B8C2);--line:light-dark(#D6D8D2,#1E4055);--acc:#EC6753;--acc-ink:#08202D;
+--ok:light-dark(#2F7D5B,#6FD3A4);--mid:light-dark(#A06A00,#F2C46B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.hero{background:var(--ink);color:var(--bg);border:0}
+.hero .lbl{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.big{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;margin:6px 0 14px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi b{display:block;font-size:24px;white-space:nowrap}.lbl{font-size:14px;color:var(--soft)}
+.cmp{margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.cmp strong{color:var(--acc)}
+.bars .row{display:grid;grid-template-columns:11em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.bars .v{text-align:right;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input,select{font:16px Outfit,Arial,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}
+button{font:500 15px Outfit,Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.msg{font-size:14px;color:var(--soft)}
+details.dom{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+details.dom>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:600;font-size:19px}
+details.dom>summary::-webkit-details-marker{display:none}
+summary .meta{font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap}
+.u{display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(0,2.2fr);gap:10px 16px;padding:14px 20px;border-top:1px solid var(--line);align-items:center}
+.u h3{font-size:16px;margin:0;font-weight:600}.u p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.seg{display:flex;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px;padding:0 12px;font-size:14px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.det{display:grid;grid-template-columns:1.2fr .8fr .9fr .8fr .9fr;gap:8px;align-items:center}
+.det input,.det select{min-height:40px;padding:6px 8px}
+.cost{text-align:right;font-weight:600;white-space:nowrap}
+.u.off .det{opacity:.35;pointer-events:none}
+.hide-off .u.off{display:none}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.u{grid-template-columns:minmax(0,1fr)}.det{grid-template-columns:repeat(2,minmax(0,1fr))}.cost{grid-column:1/-1;text-align:left}}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:minmax(0,1fr) 6em}.bars .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.tabs button{display:grid;gap:2px;text-align:left;min-height:84px;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;position:relative}
+.tabs button b{font-size:20px;line-height:1.15}
+.tabs button .n{font-size:13px;font-weight:600;color:var(--acc)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--acc);box-shadow:0 4px 0 var(--acc)}
+.tabs button[aria-selected=false]:hover{border-color:var(--acc)}
+.next{display:flex;justify-content:flex-end;margin-top:18px}
+.params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.params .day{background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px}
+.params .day b{display:block;font-size:26px;white-space:nowrap}
+.sumr{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 16px;font-size:15px}
+.sumr b{font-size:28px;color:var(--acc);white-space:nowrap}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.1fr);gap:6px;align-items:stretch}
+.chain .st{background:var(--bg);border-radius:10px;padding:8px 10px;display:grid;gap:2px;align-content:start}
+.chain .st span{font-size:12px;color:var(--soft)}.chain .st b{font-size:15px;line-height:1.2}
+.chain .st input{width:4.2em;min-height:34px;padding:4px 6px;display:inline-block}
+.chain .loss{background:var(--acc);color:var(--acc-ink)}.chain .loss span{color:var(--acc-ink)}.chain .loss b{font-size:19px;white-space:nowrap}
+.chain .arr{align-self:center;font-size:18px;color:var(--acc);font-weight:700}
+.calc{font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.calc input{width:7em;min-height:34px;padding:4px 6px}
+.calc label{display:flex;gap:6px;align-items:center}
+.nc{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.risk.out{opacity:.5}
+.finish{margin-top:22px}.finish h2{margin:0 0 4px;font-size:24px}.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);margin:14px 0 0}.consent input{width:22px;min-height:22px;flex:none;margin-top:2px}
+.risk .lossb{font-size:22px;font-weight:700;color:var(--acc);white-space:nowrap}.risk .nc0{font-size:15px;color:var(--soft)}
+.risk .line{margin:0;font-size:15px}.risk .dock{margin:0;font-size:14px;color:var(--soft)}
+.more summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.more[open]{display:grid;gap:8px}
+@media(max-width:700px){.params{grid-template-columns:repeat(2,minmax(0,1fr))}.params .day{grid-column:1/-1}}
+@media(max-width:420px){.chain{grid-template-columns:minmax(0,1fr)}.chain .arr{transform:rotate(90deg);justify-self:center}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft);margin:0 0 18px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:12px;white-space:nowrap}
+.c-off{background:var(--ink);color:var(--bg)}.c-est{background:var(--acc);color:var(--acc-ink)}.c-ter{background:var(--line);color:var(--ink)}
+.risks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.risk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.risk .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.risk h3{margin:0;font-size:18px;line-height:1.2}.risk .cat{font-size:13px;color:var(--soft);white-space:nowrap}
+.risk .fig{font-size:15px;margin:0}
+.risk dl{margin:0;display:grid;gap:8px}.risk dt{font-size:13px;font-weight:600;color:var(--acc)}.risk dd{margin:2px 0 0;font-size:15px}
+.risk .src{font-size:13px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.closing{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px 24px;margin-top:18px}
+.closing h2{margin:0 0 6px;font-size:24px}.closing p{margin:0;max-width:70ch}
+textarea{font:16px Outfit,Arial,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:80px;width:100%;resize:vertical}
+label.wide{grid-column:1/-1}
+#report{display:none}
+@media print{
+@page{size:A4;margin:14mm}
+:root{color-scheme:light}
+body{background:#fff;color:#08202D;font-size:10.5pt}
+.band{display:none}
+#report{display:block}
+.r-head{border-bottom:3px solid #EC6753;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
+.r-k{font-size:9pt;letter-spacing:.08em;text-transform:uppercase;color:#4A5A66}
+#report h1{font-size:20pt;margin:4px 0 2px}
+.r-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.r-kpis div{background:#ECEDE9;border-radius:6px;padding:8px 10px}
+.r-kpis b{display:block;font-size:14pt}
+.r-kpis .main{background:#08202D;color:#ECEDE9}
+#report h2{font-size:12pt;margin:16px 0 6px;break-after:avoid}
+#report table{width:100%;border-collapse:collapse;font-size:9.5pt;break-inside:auto}
+#report th{text-align:left;background:#ECEDE9;padding:5px 6px;font-weight:600}
+#report td{padding:5px 6px;border-bottom:1px solid #D6D8D2;vertical-align:top}
+#report tr{break-inside:avoid}
+#report .n{text-align:right;white-space:nowrap}
+#report .sub td{font-weight:600;border-bottom:2px solid #08202D}
+.r-cmp{border-left:4px solid #EC6753;padding:6px 10px;margin:0 0 12px}
+.r-obs{white-space:pre-wrap;border:1px solid #D6D8D2;border-radius:6px;padding:8px 10px}
+.r-foot{margin-top:18px;font-size:8.5pt;color:#4A5A66}
+}
+
+.dl-plaq{display:flex;justify-content:flex-end;margin:-10px 0 14px}.dl-plaq a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:9px 16px;min-height:40px;display:inline-flex;align-items:center;gap:8px}.dl-plaq a:hover,.dl-plaq a:focus-visible{border-color:var(--acc);outline:none}.dl-plaq a span{color:var(--acc);font-weight:700}
+@media print{.dl-plaq{display:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="t-u" aria-selected="true" aria-controls="v-u"><span class="n">Étape 1</span><b>Usages et coûts actuels</b><span>Ce que la carrière fait et dépense</span></button>
+    <button role="tab" id="t-r" aria-selected="false" aria-controls="v-r"><span class="n">Étape 2</span><b>Risques et pertes</b><span>Ce qu'un incident coûterait</span></button>
+  </nav>
+  <div class="dl-plaq"><a href="plaquette/hokta-plaquette-des-usages.pdf" target="_blank" rel="noopener" download><span>↓</span> Télécharger la plaquette des usages</a></div>
+  <div id="v-r" role="tabpanel" aria-labelledby="t-r" hidden="">
+    <h1>Ce qui peut arriver sur une carrière</h1>
+    <p class="sub">Chaque risque avec un chiffre public, ce qu'il entraîne quand il survient, et ce que le Dock apporte.</p>
+    <div class="legend"><span class="chip c-off">Officiel</span> source publique ou réglementaire <span class="chip c-est">Hypothèse</span> scénario HOKTA, modifiable <span class="chip c-ter">Constat terrain</span> rapporté en rendez-vous</div>
+    <div class="params">
+      <label class="f">Tonnage annuel (t)<input id="p-t" type="number" min="0" step="10000"></label>
+      <label class="f">Marge (€ / t)<input id="p-m" type="number" min="0" step="0.5"></label>
+      <label class="f">Prix du GNR (€ / L)<input id="p-g" type="number" min="0" step="0.05"></label>
+      <div class="day"><span>1 jour d'arrêt de production</span><b id="p-day">4 800 €</b><span id="p-dayc">300 000 t ÷ 250 jours × 4 € / t</span></div>
+    </div>
+    <div class="sumr"><span>Si chaque incident retenu arrive une fois :</span><b id="r-tot">276 100 €</b><span id="r-nb">10 scénarios chiffrés · hypothèses modifiables sur chaque carte</span></div>
+    <div class="risks" id="risks"><article class="risk" id="rk0"><div class="hd"><h3>Vol de carburant (GNR)</h3><span class="lossb" id="rl0">6 900 €</span></div><p class="line">Cuve siphonnée la nuit → <b id="rj0">0,5 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Rondes programmées autour des cuves et du parc engins, levée de doute vidéo et thermique sur alarme.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Avec la flambée du prix du gazole non routier en 2026, les vols de GNR sont revenus au Parlement. Exemple relevé par la presse : 2 500 litres volés en une nuit sur une carrière de l'Aube.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="0" data-rf="j"></label><span>Coûts directs : <b id="rf0">4 500 €</b></span><label><input type="checkbox" data-ri="0" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc0">0,5 j × 4 800 € + 4 500 € de coûts directs = 6 900 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> 2 500 L (cas réel) × prix du GNR ; engins arrêtés le temps de réapprovisionner</p>
+<div class="src"><span class="chip c-off">Officiel</span><span class="chip c-ter">Constat terrain</span><span>Assemblée nationale, QE n° 15762 (2026) · L'Est Éclair, relayé par Caradisiac</span></div></details></article><article class="risk" id="rk1"><div class="hd"><h3>Vol de câbles et de cuivre</h3><span class="lossb" id="rl1">19 400 €</span></div><p class="line">Câbles d'alimentation volés → <b id="rj1">3 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Surveillance des postes électriques et des linéaires de câbles, détection de présence la nuit et le week-end.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Plus de 1 300 vols de câbles en France au 1er semestre 2024, soit 1 200 km de câbles. Les vols ont été multipliés par 6,5 entre 2021 et 2023.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="1" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="1" data-rf="dc"> €</label><label><input type="checkbox" data-ri="1" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc1">3 j × 4 800 € + 5 000 € de coûts directs = 19 400 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> réparation électrique ; matériel et main-d'œuvre</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Assemblée nationale, QE n° 11071 (réponse ministérielle 2025) · DegroupTest, 12/2025</span></div></details></article><article class="risk" id="rk2"><div class="hd"><h3>Vol d'engins et de matériel</h3><span class="lossb" id="rl2">40 600 €</span></div><p class="line">Engin ou matériel volé → <b id="rj2">2 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Vols programmés sur le parc engins et les zones de stockage, images horodatées pour la plainte.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">En trois ans, les vols de matériel et d'engins de chantier ont augmenté de 40 %. 7 entreprises du BTP sur 10 sont touchées, pour un préjudice estimé à 31 000 € par société.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="2" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="2" data-rf="dc"> €</label><label><input type="checkbox" data-ri="2" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc2">2 j × 4 800 € + 31 000 € de coûts directs = 40 600 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> préjudice moyen constaté par la gendarmerie ; arrêt le temps de louer un engin</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Gendarmerie nationale (UNPJ), 15/05/2025</span></div></details></article><article class="risk" id="rk3"><div class="hd"><h3>Intrusion et noyade dans les bassins</h3><span class="lossb nc0">Non chiffré</span></div><p class="dock"><b>Dock :</b> Surveillance des berges et des accès l'été, détection de présence, contrôle visuel des clôtures.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Été 2026 : 1 511 noyades en France, dont 441 mortelles. Environ la moitié des décès surviennent en cours d'eau ou plan d'eau, souvent dans des zones où la baignade est interdite.</p><p>Non chiffrable : vie humaine, responsabilité de l'exploitant, image du site.</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Santé publique France, bulletin du 29/10/2026</span></div></details></article><article class="risk" id="rk4"><div class="hd"><h3>Incendie (bandes, engins, stocks)</h3><span class="lossb" id="rl4">73 000 €</span></div><p class="line">Feu sur une bande transporteuse → <b id="rj4">10 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Caméra thermique pour repérer un échauffement, vol de contrôle après l'arrêt des installations, levée de doute sur alarme.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Le BARPI relève que les bandes transporteuses participent régulièrement aux départs et à la propagation d'incendies (rouleaux grippés, échauffement, défaut électrique). Les engins prennent aussi feu : batterie, huile hydraulique.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="4" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="4" data-rf="dc"> €</label><label><input type="checkbox" data-ri="4" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc4">10 j × 4 800 € + 25 000 € de coûts directs = 73 000 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> bande, rouleaux et capotage à remplacer, nettoyage</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>BARPI, étude « Bandes transporteuses » (2019) · base ARIA</span></div></details></article><article class="risk" id="rk5"><div class="hd"><h3>Éboulement de front de taille</h3><span class="lossb" id="rl5">39 000 €</span></div><p class="line">Front instable, zone fermée → <b id="rj5">5 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Relevés réguliers et comparables des fronts pour suivre leur évolution, sans envoyer personne au pied.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Exemple d'inspection : l'éboulement d'un front supérieur ensevelit en partie une pelle, le conducteur s'en sort indemne. Suite donnée : arrêté de prescriptions complémentaires et nouvelle étude de stabilité.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="5" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="5" data-rf="dc"> €</label><label><input type="checkbox" data-ri="5" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc5">5 j × 4 800 € + 15 000 € de coûts directs = 39 000 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> étude de stabilité ou tierce expertise, purge</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Géorisques, rapport d'inspection (éboulement du 10/03/2022)</span></div></details></article><article class="risk" id="rk6"><div class="hd"><h3>Accident du travail</h3><span class="lossb" id="rl6">39 800 €</span></div><p class="line">Accident avec arrêt long → <b id="rj6">1 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Inspection des fronts, pistes, merlons et zones dangereuses depuis les airs, avant d'y envoyer une équipe.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Gravières et sablières : 352 accidents du travail en 2024 pour 14 028 salariés, dont 2 mortels. L'extraction de roches compte 50,3 accidents pour 1 000 salariés, près du double de la moyenne nationale (26,4).</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="6" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="6" data-rf="dc"> €</label><label><input type="checkbox" data-ri="6" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc6">1 j × 4 800 € + 35 000 € de coûts directs = 39 800 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> coût moyen d'un arrêt long (INRS) ; production arrêtée le jour de l'accident</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Assurance Maladie – Risques professionnels, données 2024 (relayées par travail-industrie.com) · INRS, coûts moyens 2021</span></div></details></article><article class="risk" id="rk7"><div class="hd"><h3>Non-conformité ICPE / DREAL</h3><span class="lossb" id="rl7">30 000 €</span></div><p class="line">Mise en demeure non suivie → <b id="rj7">sans arrêt de production</b></p><p class="dock"><b>Dock :</b> Suivi des limites d'exploitation, des cotes et du phasage, historique d'images daté à présenter à l'inspection.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Après une mise en demeure non respectée, le préfet peut infliger une amende administrative jusqu'à 15 000 € et une astreinte journalière (exemples publiés : 250 à 700 € par jour), voire suspendre l'activité. Exploiter sans l'autorisation requise : 1 an de prison et 75 000 € d'amende.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="7" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="7" data-rf="dc"> €</label><label><input type="checkbox" data-ri="7" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc7">0 j × 4 800 € + 30 000 € de coûts directs = 30 000 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> amende maximale 15 000 € + astreinte de 500 € / jour pendant 30 jours</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Code de l'environnement, art. L171-8 et L173-1 · DREAL Auvergne-Rhône-Alpes, fiches de jurisprudence</span></div></details></article><article class="risk" id="rk8"><div class="hd"><h3>Pollution accidentelle</h3><span class="lossb" id="rl8">19 600 €</span></div><p class="line">Fuite d'hydrocarbures → <b id="rj8">2 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Vols de contrôle des cuves, bassins et rejets, repérage visuel de traces, images datées.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Fuite d'hydrocarbures (cuve, engin, flexible) ou eaux d'extinction rejetées dans le milieu naturel : ces événements sont régulièrement déclarés à l'inspection des installations classées.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="8" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="8" data-rf="dc"> €</label><label><input type="checkbox" data-ri="8" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc8">2 j × 4 800 € + 10 000 € de coûts directs = 19 600 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> dépollution, analyses, évacuation des terres</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Base ARIA (BARPI) · Code de l'environnement</span></div></details></article><article class="risk" id="rk9"><div class="hd"><h3>Dépôts sauvages</h3><span class="lossb" id="rl9">3 000 €</span></div><p class="line">Dépôt découvert tard → <b id="rj9">sans arrêt de production</b></p><p class="dock"><b>Dock :</b> Repérage rapide des dépôts sur tout le périmètre, images datées pour la plainte et pour prouver la vigilance du site.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Si l'auteur n'est pas identifié, le propriétaire du terrain est présumé détenteur des déchets, sauf s'il prouve n'avoir rien permis ni facilité par négligence.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="9" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="9" data-rf="dc"> €</label><label><input type="checkbox" data-ri="9" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc9">0 j × 4 800 € + 3 000 € de coûts directs = 3 000 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> évacuation et traitement des déchets</p>
+<div class="src"><span class="chip c-off">Officiel</span><span>Cour de cassation, 3e civ., 11/07/2012 · DREAL Normandie, guide dépôts sauvages</span></div></details></article><article class="risk" id="rk10"><div class="hd"><h3>Arrêt de production</h3><span class="lossb" id="rl10">4 800 €</span></div><p class="line">Bourrage au pied d'un tapis → <b id="rj10">1 j d'arrêt</b></p><p class="dock"><b>Dock :</b> Contrôle visuel des tapis, trémies et pieds de convoyeurs à distance, pour intervenir avant le blocage.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Exemple ARIA : après l'arrêt d'un convoyeur, un bourrage de matériaux au pied du tapis, sans accès sécurisé pour intervenir. Les accumulations au pied des tapis ont aussi été citées par un exploitant rencontré.</p><div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="10" data-rf="j"></label><label>Coûts directs <input type="number" min="0" step="500" data-ri="10" data-rf="dc"> €</label><label><input type="checkbox" data-ri="10" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc10">1 j × 4 800 € + 0 € de coûts directs = 4 800 €</p><p class="calc"><span class="chip c-est">Hypothèse</span> installation arrêtée le temps de dégager</p>
+<div class="src"><span class="chip c-off">Officiel</span><span class="chip c-est">Hypothèse</span><span class="chip c-ter">Constat terrain</span><span>Base ARIA n° 55370 · calcul HOKTA (hypothèse de marge)</span></div></details></article><article class="risk" id="rk11"><div class="hd"><h3>Écarts de stock</h3><span class="lossb nc0">Non chiffré</span></div><p class="dock"><b>Dock :</b> Cubatures régulières par photogrammétrie, comparées d'un relevé à l'autre dans InstaCloud.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">Le pesage des tapis et les estimations visuelles dérivent : l'écart avec le stock réel n'apparaît souvent qu'à l'inventaire.</p><p>Non chiffré ici : dépend de la valeur du stock et de l'écart constaté à l'inventaire.</p>
+<div class="src"><span class="chip c-ter">Constat terrain</span><span>Échange avec un exploitant en rendez-vous</span></div></details></article><article class="risk" id="rk12"><div class="hd"><h3>Conditions d'assurance</h3><span class="lossb nc0">Non chiffré</span></div><p class="dock"><b>Dock :</b> Un dispositif documenté (rondes, levées de doute, historique d'images) à présenter à l'assureur.</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">En rendez-vous, un exploitant a indiqué que les assureurs peuvent revoir leurs conditions quand un système de sûreté est en place.</p><p>Non chiffré : à voir avec l'assureur du site (prime, franchise, garanties).</p>
+<div class="src"><span class="chip c-ter">Constat terrain</span><span>Échange avec un exploitant en rendez-vous, à confirmer avec l'assureur</span></div></details></article></div>
+    <section class="closing">
+      <h2>Un seul Dock pour tout ça</h2>
+      <p>Le Dock installé pour les relevés, les cubatures et la surveillance traite aussi chacun de ces risques : les mêmes vols, le même équipement, les mêmes images. Rien à ajouter sur le site.</p>
+    </section>
+    <section class="panel finish" id="finish">
+      <h2>Terminer et recevoir votre compte rendu</h2>
+      <p class="sub">Vos réponses sont transmises à HOKTA et votre compte rendu PDF se télécharge.</p>
+      <form id="fin" novalidate="">
+        <p hidden=""><label>Ne pas remplir <input name="bot-field"></label></p>
+        <div class="fields">
+          <label class="f">Nom et prénom<input name="nom" required="" autocomplete="name"></label>
+          <label class="f">Société<input name="societe" required="" autocomplete="organization"></label>
+          <label class="f">E-mail professionnel<input name="email" type="email" required="" autocomplete="email"></label>
+          <label class="f">Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="consent"><input type="checkbox" name="consentement" required=""> J'accepte que HOKTA utilise ces informations pour préparer notre échange et me recontacter à ce sujet. Je peux demander leur modification ou leur suppression à tout moment auprès de mon interlocuteur HOKTA.</label>
+        <div class="tools"><button class="pri" id="fin-b" type="submit">Terminer</button><span class="msg" id="fin-msg"></span></div>
+      </form>
+      <div id="fin-ok" hidden=""><h3>Merci, c'est envoyé.</h3><p>Votre compte rendu PDF vient d'être téléchargé. Votre interlocuteur HOKTA revient vers vous rapidement.</p><button type="button" id="fin-pdf">Télécharger à nouveau</button></div>
+    </section>
+    <p class="note">Le Dock aide à repérer, vérifier et documenter. Il ne remplace ni les mesures de prévention obligatoires ni l'intervention humaine. Chiffres nationaux ou exemples publics, non spécifiques à ce site.</p>
+  </div>
+  <div id="v-u" role="tabpanel" aria-labelledby="t-u">
+  <h1>Ce que la carrière dépense aujourd'hui</h1>
+  <p class="sub">Pour chaque usage : le faites-vous, à quelle fréquence, en interne ou en externe, pour combien. Le total se calcule pendant l'échange.</p>
+
+  <div class="top">
+    <section class="panel hero" aria-live="polite">
+      <div class="lbl">Coût annuel actuel des usages renseignés</div>
+      <div class="big" id="tot">9 600 €</div>
+      <div class="kpis">
+        <div class="kpi"><span class="lbl">En externe</span><b id="ext">0 €</b></div>
+        <div class="kpi"><span class="lbl">En interne</span><b id="int">0 €</b></div>
+        <div class="kpi"><span class="lbl">Usages pratiqués</span><b id="nb">0 / 35</b></div>
+      </div>
+      <div class="cmp" id="cmp">Indiquez ce que vous faites aujourd'hui : le total se met à jour en direct.</div>
+    </section>
+    <section class="panel">
+      <div class="lbl">Répartition par domaine</div>
+      <div class="bars" id="bars"><div class="row"><span>Topographie</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">0 €</span></div><div class="row"><span>Sûreté</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">9 600 €</span></div><div class="row"><span>Sécurité des collaborateurs</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">0 €</span></div><div class="row"><span>Maintenance et inspection industrielle</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">0 €</span></div><div class="row"><span>Environnement</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">0 €</span></div><div class="row"><span>Production et optimisation</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">0 €</span></div><div class="row"><span>Pilotage multisite</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">0 €</span></div></div>
+    </section>
+  </div>
+
+  <div class="fields">
+    <label class="f">Nom de la carrière<input id="site" autocomplete="organization"></label>
+    <label class="f">Coût horaire interne (€)<input id="taux" type="number" min="0" step="1" value="50"></label>
+    <label class="f wide">Remarques (reprises dans le compte rendu)<textarea id="obs" placeholder="Vos priorités, vos questions…"></textarea></label>
+  </div>
+
+  <div class="tools">
+    <button id="pdf">Télécharger le compte rendu</button>
+    <button id="toggle" aria-pressed="false">Masquer les usages non pratiqués</button>
+    <button id="openall">Tout déplier</button>
+    <button id="reset">Tout effacer</button>
+    <span class="msg" id="msg"></span>
+  </div>
+
+  <div id="list"><details class="dom"><summary><span>Topographie, cartographie et cubature</span><span class="meta" id="m0">2 pratiqués · 0 €</span></summary><div class="u" id="u0-0" data-id="0-0">
+<div><h3>Cubature des stocks</h3><p>Calcul du volume des tas de sable, graviers et granulats</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="true">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-0">0 €</div></div></div><div class="u" id="u0-1" data-id="0-1">
+<div><h3>Inventaire physique</h3><p>Comparaison des stocks réels avec les stocks informatiques</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="true">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-1">0 €</div></div></div><div class="u off" id="u0-2" data-id="0-2">
+<div><h3>Levés topographiques</h3><p>Mesure des altitudes, distances, surfaces et pentes</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-2">0 €</div></div></div><div class="u off" id="u0-3" data-id="0-3">
+<div><h3>Cartographie</h3><p>Actualisation du plan général de la carrière</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-3">0 €</div></div></div><div class="u off" id="u0-4" data-id="0-4">
+<div><h3>Photogrammétrie</h3><p>Reconstruction du site en 3D</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-4">0 €</div></div></div><div class="u off" id="u0-5" data-id="0-5">
+<div><h3>Orthophotographie</h3><p>Carte aérienne géoréférencée</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-5">0 €</div></div></div><div class="u off" id="u0-6" data-id="0-6">
+<div><h3>Suivi des terrassements</h3><p>Volumes de déblais et remblais</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-6">0 €</div></div></div><div class="u off" id="u0-7" data-id="0-7">
+<div><h3>Suivi de l'extraction</h3><p>Estimation des volumes extraits</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-7">0 €</div></div></div><div class="u off" id="u0-8" data-id="0-8">
+<div><h3>Suivi des réserves</h3><p>Contribution à l'estimation des matériaux restant à exploiter</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-8">0 €</div></div></div><div class="u off" id="u0-9" data-id="0-9">
+<div><h3>Récolement</h3><p>Comparaison des travaux réalisés avec les plans prévus</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-9">0 €</div></div></div><div class="u off" id="u0-10" data-id="0-10">
+<div><h3>Modélisation des fronts de taille</h3><p>Suivi de l'évolution des parois rocheuses</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-10">0 €</div></div></div><div class="u off" id="u0-11" data-id="0-11">
+<div><h3>Inventaire comptable</h3><p>Justification des quantités de matériaux stockés</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c0-11">0 €</div></div></div></details><details class="dom"><summary><span>Sûreté, surveillance et gardiennage</span><span class="meta" id="m1">3 pratiqués · 9 600 €</span></summary><div class="u" id="u1-0" data-id="1-0">
+<div><h3>Rondes de surveillance</h3><p>Missions programmées de jour et de nuit</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="true">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-0">0 €</div></div></div><div class="u off" id="u1-1" data-id="1-1">
+<div><h3>Intrusions</h3><p>Repérage de personnes non autorisées</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-1">0 €</div></div></div><div class="u" id="u1-2" data-id="1-2">
+<div><h3>Vols de carburant</h3><p>Surveillance des cuves et des engins</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="true">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-2">0 €</div></div></div><div class="u off" id="u1-3" data-id="1-3">
+<div><h3>Vols de matériel</h3><p>Surveillance des équipements et zones de stockage</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-3">0 €</div></div></div><div class="u off" id="u1-4" data-id="1-4">
+<div><h3>Vols de cuivre / câbles</h3><p>Surveillance des installations électriques</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-4">0 €</div></div></div><div class="u off" id="u1-5" data-id="1-5">
+<div><h3>Vandalisme</h3><p>Identification et documentation des dégradations</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-5">0 €</div></div></div><div class="u off" id="u1-6" data-id="1-6">
+<div><h3>Levée de doute</h3><p>Décollage à la suite d'une alarme</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-6">0 €</div></div></div><div class="u off" id="u1-7" data-id="1-7">
+<div><h3>Surveillance périmétrique</h3><p>Contrôle visuel des limites de propriété</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-7">0 €</div></div></div><div class="u" id="u1-8" data-id="1-8">
+<div><h3>Contrôle des clôtures</h3><p>Identification des détériorations</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="true">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-8">9 600 €</div></div></div><div class="u off" id="u1-9" data-id="1-9">
+<div><h3>Surveillance des accès</h3><p>Observation des entrées et sorties</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-9">0 €</div></div></div><div class="u off" id="u1-10" data-id="1-10">
+<div><h3>Dépôts sauvages</h3><p>Repérage des déchets déposés illégalement</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-10">0 €</div></div></div><div class="u off" id="u1-11" data-id="1-11">
+<div><h3>Occupation illégale</h3><p>Présence inhabituelle sur le site</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c1-11">0 €</div></div></div></details><details class="dom"><summary><span>Sécurité des collaborateurs</span><span class="meta" id="m2">2 pratiqués · 0 €</span></summary><div class="u" id="u2-0" data-id="2-0">
+<div><h3>Fronts de taille</h3><p>Repérage de fissures et d'éboulements visibles</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="true">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-0">0 €</div></div></div><div class="u off" id="u2-1" data-id="2-1">
+<div><h3>Talus</h3><p>Identification de changements géométriques</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-1">0 €</div></div></div><div class="u off" id="u2-2" data-id="2-2">
+<div><h3>Gradins</h3><p>Observation de leur état et de leur évolution</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-2">0 €</div></div></div><div class="u off" id="u2-3" data-id="2-3">
+<div><h3>Banquettes</h3><p>Vérification visuelle entre parois</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-3">0 €</div></div></div><div class="u off" id="u2-4" data-id="2-4">
+<div><h3>Pistes</h3><p>Identification des obstacles et dégradations</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-4">0 €</div></div></div><div class="u off" id="u2-5" data-id="2-5">
+<div><h3>Merlons</h3><p>Protections en terre en bordure des pistes</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-5">0 €</div></div></div><div class="u off" id="u2-6" data-id="2-6">
+<div><h3>Zones dangereuses</h3><p>Présences dans des secteurs interdits</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-6">0 €</div></div></div><div class="u off" id="u2-7" data-id="2-7">
+<div><h3>Port des EPI</h3><p>Aide au contrôle, selon résolution et IA</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-7">0 €</div></div></div><div class="u" id="u2-8" data-id="2-8">
+<div><h3>Tirs de mine</h3><p>Vérifications visuelles avant et après</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="true">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-8">0 €</div></div></div><div class="u off" id="u2-9" data-id="2-9">
+<div><h3>Recherche de personnes</h3><p>Assistance en cas d'accident ou de disparition</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-9">0 €</div></div></div><div class="u off" id="u2-10" data-id="2-10">
+<div><h3>Détection incendie</h3><p>Fumées et anomalies thermiques</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-10">0 €</div></div></div><div class="u off" id="u2-11" data-id="2-11">
+<div><h3>Gestion des accidents</h3><p>Images aux responsables et aux secours</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c2-11">0 €</div></div></div></details><details class="dom"><summary><span>Maintenance et inspection industrielle</span><span class="meta" id="m3">0 pratiqué · 0 €</span></summary><div class="u off" id="u3-0" data-id="3-0">
+<div><h3>Convoyeurs / tapis</h3><p>Contrôle visuel des bandes transporteuses</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-0">0 €</div></div></div><div class="u off" id="u3-1" data-id="3-1">
+<div><h3>Concasseurs</h3><p>Repérage d'anomalies visibles</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-1">0 €</div></div></div><div class="u off" id="u3-2" data-id="3-2">
+<div><h3>Cribles</h3><p>Observation extérieure des installations de tri</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-2">0 €</div></div></div><div class="u off" id="u3-3" data-id="3-3">
+<div><h3>Silos</h3><p>Contrôle visuel des structures</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-3">0 €</div></div></div><div class="u off" id="u3-4" data-id="3-4">
+<div><h3>Trémies</h3><p>Accumulations et obstructions visibles</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-4">0 €</div></div></div><div class="u off" id="u3-5" data-id="3-5">
+<div><h3>Charpentes</h3><p>Dégradations apparentes</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-5">0 €</div></div></div><div class="u off" id="u3-6" data-id="3-6">
+<div><h3>Toitures</h3><p>Dommages visibles</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-6">0 €</div></div></div><div class="u off" id="u3-7" data-id="3-7">
+<div><h3>Thermographie</h3><p>Échauffements anormaux</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-7">0 €</div></div></div><div class="u off" id="u3-8" data-id="3-8">
+<div><h3>Engins</h3><p>Contrôle visuel extérieur</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-8">0 €</div></div></div><div class="u off" id="u3-9" data-id="3-9">
+<div><h3>Suivi des travaux de maintenance</h3><p>Documentation avant et après intervention</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c3-9">0 €</div></div></div></details><details class="dom"><summary><span>Environnement, ICPE et DREAL</span><span class="meta" id="m4">0 pratiqué · 0 €</span></summary><div class="u off" id="u4-0" data-id="4-0">
+<div><h3>Limites d'exploitation</h3><p>Zones exploitées vs plans autorisés</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-0">0 €</div></div></div><div class="u off" id="u4-1" data-id="4-1">
+<div><h3>Profondeur d'extraction</h3><p>Altitudes et cotes d'exploitation</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-1">0 €</div></div></div><div class="u off" id="u4-2" data-id="4-2">
+<div><h3>Volumes extraits</h3><p>Suivi des quantités autorisées</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-2">0 €</div></div></div><div class="u off" id="u4-3" data-id="4-3">
+<div><h3>Suivi du phasage</h3><p>Avancement vs plan d'exploitation</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-3">0 €</div></div></div><div class="u off" id="u4-4" data-id="4-4">
+<div><h3>Gestion des eaux</h3><p>Écoulements et accumulations</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-4">0 €</div></div></div><div class="u off" id="u4-5" data-id="4-5">
+<div><h3>Bassins de décantation</h3><p>Niveau et état des bassins</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-5">0 €</div></div></div><div class="u off" id="u4-6" data-id="4-6">
+<div><h3>Érosion</h3><p>Ravinements et modifications du terrain</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-6">0 €</div></div></div><div class="u off" id="u4-7" data-id="4-7">
+<div><h3>Poussières</h3><p>Émissions visibles et zones concernées</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-7">0 €</div></div></div><div class="u off" id="u4-8" data-id="4-8">
+<div><h3>Pollution accidentelle</h3><p>Traces d'hydrocarbures ou déversements</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-8">0 €</div></div></div><div class="u off" id="u4-9" data-id="4-9">
+<div><h3>Biodiversité</h3><p>Évolution des habitats naturels</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-9">0 €</div></div></div><div class="u off" id="u4-10" data-id="4-10">
+<div><h3>Revégétalisation</h3><p>Reprise de la végétation</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-10">0 €</div></div></div><div class="u off" id="u4-11" data-id="4-11">
+<div><h3>Réaménagement</h3><p>Avancement de la remise en état</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-11">0 €</div></div></div><div class="u off" id="u4-12" data-id="4-12">
+<div><h3>Défrichement</h3><p>Suivi des surfaces concernées</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-12">0 €</div></div></div><div class="u off" id="u4-13" data-id="4-13">
+<div><h3>Contrôles DREAL</h3><p>Historique photographique</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-13">0 €</div></div></div><div class="u off" id="u4-14" data-id="4-14">
+<div><h3>Audits environnementaux</h3><p>Données géographiques et visuelles</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c4-14">0 €</div></div></div></details><details class="dom"><summary><span>Production et optimisation</span><span class="meta" id="m5">0 pratiqué · 0 €</span></summary><div class="u off" id="u5-0" data-id="5-0">
+<div><h3>Suivi de la production</h3><p>Évolution des volumes produits</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-0">0 €</div></div></div><div class="u off" id="u5-1" data-id="5-1">
+<div><h3>Gestion des stocks</h3><p>Risques de rupture</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-1">0 €</div></div></div><div class="u off" id="u5-2" data-id="5-2">
+<div><h3>Organisation du stockage</h3><p>Optimisation des surfaces</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-2">0 €</div></div></div><div class="u off" id="u5-3" data-id="5-3">
+<div><h3>Mouvements de matériaux</h3><p>Comparaison des relevés successifs</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-3">0 €</div></div></div><div class="u off" id="u5-4" data-id="5-4">
+<div><h3>Contrôle des flux</h3><p>Déplacements des camions et engins</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-4">0 €</div></div></div><div class="u off" id="u5-5" data-id="5-5">
+<div><h3>Zones de congestion</h3><p>Points de circulation problématiques</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-5">0 €</div></div></div><div class="u off" id="u5-6" data-id="5-6">
+<div><h3>Optimisation des pistes</h3><p>Itinéraires et distances</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-6">0 €</div></div></div><div class="u off" id="u5-7" data-id="5-7">
+<div><h3>Contrôle des sous-traitants</h3><p>Avancement des travaux</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-7">0 €</div></div></div><div class="u off" id="u5-8" data-id="5-8">
+<div><h3>Suivi des investissements</h3><p>Documentation des nouvelles installations</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-8">0 €</div></div></div><div class="u off" id="u5-9" data-id="5-9">
+<div><h3>Planification de l'exploitation</h3><p>Données actualisées pour les responsables</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-9">0 €</div></div></div><div class="u off" id="u5-10" data-id="5-10">
+<div><h3>Écarts de stock (pesage des tapis)</h3><p>Inventaires physiques vs données de gestion</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-10">0 €</div></div></div><div class="u off" id="u5-11" data-id="5-11">
+<div><h3>Matériaux recyclés</h3><p>Stocks entrants et sortants</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c5-11">0 €</div></div></div></details><details class="dom"><summary><span>Pilotage multisite</span><span class="meta" id="m6">0 pratiqué · 0 €</span></summary><div class="u off" id="u6-0" data-id="6-0">
+<div><h3>Supervision multisite</h3><p>Consultation à distance de plusieurs carrières</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-0">0 €</div></div></div><div class="u off" id="u6-1" data-id="6-1">
+<div><h3>Jumeau numérique</h3><p>Représentation 3D actualisée</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-1">0 €</div></div></div><div class="u off" id="u6-2" data-id="6-2">
+<div><h3>Historique du site</h3><p>Comparaison dans le temps</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-2">0 €</div></div></div><div class="u off" id="u6-3" data-id="6-3">
+<div><h3>Reporting national</h3><p>Rapports standardisés entre carrières</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-3">0 €</div></div></div><div class="u off" id="u6-4" data-id="6-4">
+<div><h3>Audits internes</h3><p>Vérifications à distance</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-4">0 €</div></div></div><div class="u off" id="u6-5" data-id="6-5">
+<div><h3>Assistance technique</h3><p>Images consultées par des experts éloignés</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-5">0 €</div></div></div><div class="u off" id="u6-6" data-id="6-6">
+<div><h3>Gestion de crise</h3><p>Accès rapide à des images aériennes</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-6">0 €</div></div></div><div class="u off" id="u6-7" data-id="6-7">
+<div><h3>Indicateurs de performance</h3><p>Comparaison entre sites</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-7">0 €</div></div></div><div class="u off" id="u6-8" data-id="6-8">
+<div><h3>Intégration ERP et SIG</h3><p>Données dans les logiciels métiers, si compatible</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-8">0 €</div></div></div><div class="u off" id="u6-9" data-id="6-9">
+<div><h3>Documentation des sinistres</h3><p>Dossiers d'assurance</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?"><button type="button" data-v="Oui" aria-pressed="false">Oui</button><button type="button" data-v="Partiel" aria-pressed="false">Partiel</button><button type="button" data-v="Non" aria-pressed="false">Non</button></div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c6-9">0 €</div></div></div></details></div>
+  <div class="next"><button class="pri" id="go-r">Étape 2 : risques et pertes</button></div>
+  <p class="note">Coût annuel d'un usage = fréquence × (coût par intervention + heures internes × coût horaire). Vos réponses restent dans cet onglet jusqu'à ce que vous cliquiez sur Terminer (étape 2). Usages repris du document « Calcul ROI Carrières ».</p>
+  </div>
+</div>
+<div id="report"></div>
+<form enctype="multipart/form-data" hidden="" method="post" name="diagnostic"><input type="hidden" name="form-name" value="diagnostic">
+<input name="bot-field"><input name="carriere"><input name="nom"><input name="societe"><input name="email"><input name="telephone">
+<input name="cout_annuel"><input name="externe"><input name="interne"><input name="cout_horaire"><input name="jour_arret"><input name="pertes_risques">
+<input name="tonnage"><input name="marge"><textarea name="usages"></textarea><textarea name="risques"></textarea><textarea name="remarques"></textarea><input name="consentement"><input name="compte_rendu" type="file">
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+{
+const D=[
+["Topographie, cartographie et cubature",[["Cubature, inventaire physique et comptable", "Volume des stocks, comparaison avec les stocks informatiques, justification des quantités"],["Levés, cartographie, photogrammétrie et orthophoto", "Mesures, plan général, modèle 3D et carte aérienne géoréférencée"],["Plan d'exploitation, réserves et récolement", "Matériaux restant à exploiter, comparaison des travaux avec les plans prévus"],["Suivi des terrassements et de l'extraction", "Volumes de déblais, de remblais et de matériaux extraits"],["Modélisation des fronts de taille", "Suivi de l'évolution des parois rocheuses"]]],
+["Sûreté, surveillance et gardiennage",[["Rondes et surveillance périmétrique", "Missions programmées de jour et de nuit, contrôle des limites et des accès"],["Vols de carburant, de câbles et de matériel", "Surveillance des cuves, des installations électriques et des zones de stockage"],["Intrusions, vandalisme et dépôts sauvages", "Repérage et documentation des présences et dégradations"],["Levée de doute", "Décollage à la suite d'une alarme"],["Contrôle des clôtures", "Identification des détériorations, preuve du contrôle"]]],
+["Sécurité des collaborateurs",[["Fronts, talus, gradins et banquettes", "Repérage de fissures, d'éboulements et de changements géométriques"],["Pistes et merlons", "Obstacles, dégradations et protections en bordure des pistes"],["Zones dangereuses et port des EPI", "Présences dans des secteurs interdits, aide au contrôle selon résolution et IA"],["Tirs de mine", "Vérifications avant et après, vidéo comme preuve pendant le tir"],["Détection incendie", "Fumées et anomalies thermiques"],["Gestion des accidents et recherche de personnes", "Images aux responsables et aux secours"]]],
+["Maintenance et inspection industrielle",[["Convoyeurs et thermographie", "Contrôle visuel des bandes, échauffements anormaux des rouleaux"],["Installations de traitement", "Concasseurs, cribles, silos, trémies, charpentes et toitures"],["Engins", "Contrôle visuel extérieur"],["Suivi des travaux de maintenance", "Documentation avant et après intervention"]]],
+["Environnement, ICPE et DREAL",[["Limites, profondeur, volumes et phasage d'exploitation", "Zones exploitées, cotes et quantités autorisées, avancement vs plan"],["Eaux, bassins de décantation et érosion", "Écoulements, niveau des bassins, ravinements"],["Poussières", "Émissions visibles et zones concernées"],["Pollution accidentelle", "Traces d'hydrocarbures ou déversements"],["Biodiversité, revégétalisation et réaménagement", "Habitats, reprise de la végétation, remise en état, défrichement"],["Contrôles DREAL et audits environnementaux", "Historique photographique, données géographiques et visuelles"]]],
+["Production et optimisation",[["Suivi de la production et planification", "Volumes produits, données actualisées pour les responsables"],["Gestion des stocks et écarts de stock", "Organisation du stockage, mouvements, matériaux recyclés, pesage des tapis"],["Contrôle des flux et temps de cycle des camions", "Déplacements des camions et engins, zones de congestion"],["Optimisation des pistes", "Itinéraires et distances"],["Sous-traitants et investissements", "Avancement des travaux, documentation des nouvelles installations"]]],
+["Pilotage multisite",[["Supervision, reporting et indicateurs", "Consultation à distance, rapports standardisés, comparaison entre sites"],["Historique du site et audits à distance", "Comparaison dans le temps, vérifications à distance"],["Assistance technique et gestion de crise", "Images consultées par des experts, accès rapide aux images aériennes"],["Documentation des sinistres", "Dossiers d'assurance"]]]
+];
+const R=[
+{n:"Vol de carburant (GNR)",c:"Sûreté",f:"Avec la flambée du prix du gazole non routier en 2026, les vols de GNR sont revenus au Parlement. Exemple relevé par la presse : 2 500 litres volés en une nuit sur une carrière de l'Aube.",k:"Carburant à racheter, engins immobilisés au démarrage, plainte et déclaration d'assurance.",d:"Rondes programmées autour des cuves et du parc engins, levée de doute vidéo et thermique sur alarme.",s:"Assemblée nationale, QE n° 15762 (2026) · L'Est Éclair, relayé par Caradisiac",r:["off","ter"]},
+{n:"Vol de câbles et de cuivre",c:"Sûreté",f:"Plus de 1 300 vols de câbles en France au 1er semestre 2024, soit 1 200 km de câbles. Les vols ont été multipliés par 6,5 entre 2021 et 2023.",k:"Installation électrique hors service : concassage, criblage ou tapis à l'arrêt jusqu'à la réparation.",d:"Surveillance des postes électriques et des linéaires de câbles, détection de présence la nuit et le week-end.",s:"Assemblée nationale, QE n° 11071 (réponse ministérielle 2025) · DegroupTest, 12/2025",r:["off"]},
+{n:"Vol d'engins et de matériel",c:"Sûreté",f:"En trois ans, les vols de matériel et d'engins de chantier ont augmenté de 40 %. 7 entreprises du BTP sur 10 sont touchées, pour un préjudice estimé à 31 000 € par société.",k:"Engin à remplacer ou à louer, production ralentie, prime ou franchise d'assurance qui peut augmenter.",d:"Vols programmés sur le parc engins et les zones de stockage, images horodatées pour la plainte.",s:"Gendarmerie nationale (UNPJ), 15/05/2025",r:["off"]},
+{n:"Intrusion et noyade dans les bassins",c:"Sécurité des tiers",f:"Été 2026 : 1 511 noyades en France, dont 441 mortelles. Environ la moitié des décès surviennent en cours d'eau ou plan d'eau, souvent dans des zones où la baignade est interdite.",k:"La responsabilité de l'exploitant peut être recherchée ; enquête, image du site auprès des riverains et de la commune.",d:"Surveillance des berges et des accès l'été, détection de présence, contrôle visuel des clôtures.",s:"Santé publique France, bulletin du 29/10/2026",r:["off"]},
+{n:"Incendie (bandes, engins, stocks)",c:"Sûreté et maintenance",f:"Le BARPI relève que les bandes transporteuses participent régulièrement aux départs et à la propagation d'incendies (rouleaux grippés, échauffement, défaut électrique). Les engins prennent aussi feu : batterie, huile hydraulique.",k:"Bande à remplacer, installation à l'arrêt, eaux d'extinction à gérer, déclaration à l'inspection.",d:"Caméra thermique pour repérer un échauffement, vol de contrôle après l'arrêt des installations, levée de doute sur alarme.",s:"BARPI, étude « Bandes transporteuses » (2019) · base ARIA",r:["off"]},
+{n:"Éboulement de front de taille",c:"Sécurité",f:"Exemple d'inspection : l'éboulement d'un front supérieur ensevelit en partie une pelle, le conducteur s'en sort indemne. Suite donnée : arrêté de prescriptions complémentaires et nouvelle étude de stabilité.",k:"Zone fermée, engin endommagé, étude de stabilité et tierce expertise à financer, exploitation ralentie.",d:"Relevés réguliers et comparables des fronts pour suivre leur évolution, sans envoyer personne au pied.",s:"Géorisques, rapport d'inspection (éboulement du 10/03/2022)",r:["off"]},
+{n:"Accident du travail",c:"Sécurité",f:"Gravières et sablières : 352 accidents du travail en 2024 pour 14 028 salariés, dont 2 mortels. L'extraction de roches compte 50,3 accidents pour 1 000 salariés, près du double de la moyenne nationale (26,4).",k:"Coût moyen d'environ 300 € pour un arrêt court à environ 35 000 € pour un arrêt long, taux de cotisation AT/MP en hausse, enquête en cas d'accident grave.",d:"Inspection des fronts, pistes, merlons et zones dangereuses depuis les airs, avant d'y envoyer une équipe.",s:"Assurance Maladie – Risques professionnels, données 2024 (relayées par travail-industrie.com) · INRS, coûts moyens 2021",r:["off"]},
+{n:"Non-conformité ICPE / DREAL",c:"Conformité",f:"Après une mise en demeure non respectée, le préfet peut infliger une amende administrative jusqu'à 15 000 € et une astreinte journalière (exemples publiés : 250 à 700 € par jour), voire suspendre l'activité. Exploiter sans l'autorisation requise : 1 an de prison et 75 000 € d'amende.",k:"Amende, astreinte, travaux imposés, suspension possible de l'exploitation.",d:"Suivi des limites d'exploitation, des cotes et du phasage, historique d'images daté à présenter à l'inspection.",s:"Code de l'environnement, art. L171-8 et L173-1 · DREAL Auvergne-Rhône-Alpes, fiches de jurisprudence",r:["off"]},
+{n:"Pollution accidentelle",c:"Environnement",f:"Fuite d'hydrocarbures (cuve, engin, flexible) ou eaux d'extinction rejetées dans le milieu naturel : ces événements sont régulièrement déclarés à l'inspection des installations classées.",k:"Dépollution, analyses, mise en demeure possible, sanctions administratives et pénales selon la gravité.",d:"Vols de contrôle des cuves, bassins et rejets, repérage visuel de traces, images datées.",s:"Base ARIA (BARPI) · Code de l'environnement",r:["off"]},
+{n:"Dépôts sauvages",c:"Environnement",f:"Si l'auteur n'est pas identifié, le propriétaire du terrain est présumé détenteur des déchets, sauf s'il prouve n'avoir rien permis ni facilité par négligence.",k:"Évacuation et traitement à la charge du site s'il est jugé détenteur des déchets.",d:"Repérage rapide des dépôts sur tout le périmètre, images datées pour la plainte et pour prouver la vigilance du site.",s:"Cour de cassation, 3e civ., 11/07/2012 · DREAL Normandie, guide dépôts sauvages",r:["off"]},
+{n:"Arrêt de production",c:"Production",f:"Exemple ARIA : après l'arrêt d'un convoyeur, un bourrage de matériaux au pied du tapis, sans accès sécurisé pour intervenir. Les accumulations au pied des tapis ont aussi été citées par un exploitant rencontré.",k:"Un jour d'arrêt coûte environ tonnage annuel ÷ 250 jours × marge (3 à 5 €/t), soit 3 600 à 6 000 € pour 300 000 t/an.",d:"Contrôle visuel des tapis, trémies et pieds de convoyeurs à distance, pour intervenir avant le blocage.",s:"Base ARIA n° 55370 · calcul HOKTA (hypothèse de marge)",r:["off","est","ter"]},
+{n:"Écarts de stock",c:"Production",f:"Le pesage des tapis et les estimations visuelles dérivent : l'écart avec le stock réel n'apparaît souvent qu'à l'inventaire.",k:"Stocks mal valorisés, production et ventes mal planifiées, risque de rupture.",d:"Cubatures régulières par photogrammétrie, comparées d'un relevé à l'autre dans InstaCloud.",s:"Échange avec un exploitant en rendez-vous",r:["ter"]},
+{n:"Conditions d'assurance",c:"Risque financier",f:"En rendez-vous, un exploitant a indiqué que les assureurs peuvent revoir leurs conditions quand un système de sûreté est en place.",k:"À vérifier avec l'assureur du site : prime, franchise ou garanties vol et incendie.",d:"Un dispositif documenté (rondes, levées de doute, historique d'images) à présenter à l'assureur.",s:"Échange avec un exploitant en rendez-vous, à confirmer avec l'assureur",r:["ter"]}
+];
+const RL={off:["c-off","Officiel"],est:["c-est","Hypothèse"],ter:["c-ter","Constat terrain"]};
+const SC=[
+{e:"Cuve siphonnée la nuit",j:0.5,fuel:2500,b:"2 500 L (cas réel) × prix du GNR ; engins arrêtés le temps de réapprovisionner"},
+{e:"Câbles d'alimentation volés",j:3,dc:5000,b:"réparation électrique ; matériel et main-d'œuvre"},
+{e:"Engin ou matériel volé",j:2,dc:31000,b:"préjudice moyen constaté par la gendarmerie ; arrêt le temps de louer un engin"},
+{nc:"Non chiffrable : vie humaine, responsabilité de l'exploitant, image du site."},
+{e:"Feu sur une bande transporteuse",j:10,dc:25000,b:"bande, rouleaux et capotage à remplacer, nettoyage"},
+{e:"Front instable, zone fermée",j:5,dc:15000,b:"étude de stabilité ou tierce expertise, purge"},
+{e:"Accident avec arrêt long",j:1,dc:35000,b:"coût moyen d'un arrêt long (INRS) ; production arrêtée le jour de l'accident"},
+{e:"Mise en demeure non suivie",j:0,dc:30000,b:"amende maximale 15 000 € + astreinte de 500 € / jour pendant 30 jours"},
+{e:"Fuite d'hydrocarbures",j:2,dc:10000,b:"dépollution, analyses, évacuation des terres"},
+{e:"Dépôt découvert tard",j:0,dc:3000,b:"évacuation et traitement des déchets"},
+{e:"Bourrage au pied d'un tapis",j:1,dc:0,b:"installation arrêtée le temps de dégager"},
+{nc:"Non chiffré ici : dépend de la valeur du stock et de l'écart constaté à l'inventaire."},
+{nc:"Non chiffré : à voir avec l'assureur du site (prime, franchise, garanties)."}
+];
+const K='hokta-diagnostic-v1',$=id=>document.getElementById(id);
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={rows:{},site:'',taux:50,dock:''};
+try{localStorage.removeItem(K)}catch(e){}
+try{const j=JSON.parse(sessionStorage.getItem(K)||'null');if(j)S=Object.assign(S,j)}catch(e){}
+const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const row=id=>S.rows[id]||(S.rows[id]={f:'',w:'',q:'',c:'',h:''});
+const cost=r=>(r.f==='Non'||r.f==='')?0:(+r.q||0)*((+r.c||0)+(+r.h||0)*(+S.taux||0));
+
+$('list').innerHTML=D.map(([dom,us],di)=>`<details class="dom" ${di===0?'open':''}><summary><span>${esc(dom)}</span><span class="meta" id="m${di}"></span></summary>${us.map(([n,a],ui)=>{const id=di+'-'+ui;return`<div class="u off" id="u${id}" data-id="${id}">
+<div><h3>${esc(n)}</h3><p>${esc(a)}</p></div>
+<div class="seg" role="group" aria-label="Le faites-vous ?">${['Oui','Partiel','Non'].map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div>
+<div class="det">
+<select data-k="w" aria-label="Interne ou externe"><option value="">Qui le fait ?</option><option>Externe</option><option>Interne</option><option>Les deux</option></select>
+<input data-k="q" type="number" min="0" step="1" placeholder="Fois / an" aria-label="Fréquence par an">
+<input data-k="c" type="number" min="0" step="10" placeholder="€ / fois" aria-label="Coût par intervention">
+<input data-k="h" type="number" min="0" step="0.5" placeholder="Heures int." aria-label="Heures internes par intervention">
+<div class="cost" id="c${id}">0 €</div></div></div>`}).join('')}</details>`).join('');
+
+$('risks').innerHTML=R.map((x,i)=>{const s=SC[i];
+const top=s.nc?`<div class="hd"><h3>${esc(x.n)}</h3><span class="lossb nc0">Non chiffré</span></div>`
+:`<div class="hd"><h3>${esc(x.n)}</h3><span class="lossb" id="rl${i}">0 €</span></div><p class="line">${esc(s.e)} → <b id="rj${i}"></b></p>`;
+const ed=s.nc?`<p>${esc(s.nc)}</p>`:`<div class="calc"><label>Jours d'arrêt <input type="number" min="0" step="0.5" data-ri="${i}" data-rf="j"></label>${s.fuel?`<span>Coûts directs : <b id="rf${i}"></b></span>`:`<label>Coûts directs <input type="number" min="0" step="500" data-ri="${i}" data-rf="dc"> €</label>`}<label><input type="checkbox" data-ri="${i}" data-rf="on" style="width:auto;min-height:20px"> Retenir</label></div>
+<p class="calc" id="rc${i}"></p><p class="calc"><span class="chip c-est">Hypothèse</span> ${esc(s.b)}</p>`;
+return`<article class="risk" id="rk${i}">${top}<p class="dock"><b>Dock :</b> ${esc(x.d)}</p>
+<details class="more"><summary>Chiffre, hypothèses et source</summary><p class="fig">${esc(x.f)}</p>${ed}
+<div class="src">${x.r.map(k=>`<span class="chip ${RL[k][0]}">${RL[k][1]}</span>`).join('')}<span>${esc(x.s)}</span></div></details></article>`}).join('');
+const P=()=>S.rp||(S.rp={t:300000,m:4,g:1.8});
+const RK=i=>{S.rk=S.rk||{};return S.rk[i]||(S.rk[i]={j:SC[i].j,dc:SC[i].dc,on:true})};
+const dayCost=()=>(+P().t||0)/250*(+P().m||0);
+const rDirect=i=>SC[i].fuel?SC[i].fuel*(+P().g||0):(+RK(i).dc||0);
+const rLoss=i=>SC[i].nc?0:(+RK(i).j||0)*dayCost()+rDirect(i);
+const fmtJ=j=>String(+j||0).replace('.',',');
+function paintRisks(){
+  const p=P();['t','m','g'].forEach(k=>{const el=$('p-'+k);if(document.activeElement!==el)el.value=p[k]});
+  $('p-day').textContent=eur(dayCost());$('p-dayc').textContent=`${(+p.t||0).toLocaleString('fr-FR')} t ÷ 250 jours × ${String(p.m).replace('.',',')} € / t`;
+  let tot=0,nb=0;
+  SC.forEach((s,i)=>{if(s.nc)return;const r=RK(i),L=rLoss(i);
+    document.querySelectorAll(`[data-ri="${i}"]`).forEach(el=>{if(el.type==='checkbox')el.checked=r.on!==false;else if(document.activeElement!==el)el.value=r[el.dataset.rf]??''});
+    $('rl'+i).textContent=eur(L);$('rj'+i).textContent=(+r.j>0)?fmtJ(r.j)+" j d'arrêt":"sans arrêt de production";if(s.fuel)$('rf'+i).textContent=eur(rDirect(i));
+    $('rc'+i).textContent=`${fmtJ(r.j)} j × ${eur(dayCost())} + ${eur(rDirect(i))} de coûts directs = ${eur(L)}`;
+    $('rk'+i).classList.toggle('out',r.on===false);if(r.on!==false){tot+=L;nb++}});
+  $('r-tot').textContent=eur(tot);$('r-nb').textContent=`${nb} scénario${nb>1?'s':''} chiffré${nb>1?'s':''} · hypothèses modifiables sur chaque carte`;
+  save();
+}
+['input','change'].forEach(ev=>$('risks').addEventListener(ev,e=>{const el=e.target.closest('[data-ri]');if(!el)return;const r=RK(+el.dataset.ri);r[el.dataset.rf]=el.type==='checkbox'?el.checked:el.value;paintRisks()}));
+['t','m','g'].forEach(k=>$('p-'+k).addEventListener('input',e=>{P()[k]=e.target.value;paintRisks()}));
+$('go-r').addEventListener('click',()=>{show('t-r');try{location.hash='risques'}catch(e){}window.scrollTo(0,0)});
+const tabs=[['t-u','v-u'],['t-r','v-r']];
+const show=t=>tabs.forEach(([b,v])=>{const on=b===t;$(b).setAttribute('aria-selected',on);$(v).hidden=!on});
+tabs.forEach(([b])=>$(b).addEventListener('click',()=>{show(b);try{location.hash=b==='t-r'?'risques':'usages'}catch(e){}}));
+const fromHash=()=>show(location.hash==='#risques'?'t-r':'t-u');
+window.addEventListener('hashchange',fromHash);fromHash();
+function paint(){
+  let tot=0,ext=0,int=0,done=0,n=0;const per=D.map(()=>0);
+  document.querySelectorAll('.u').forEach(el=>{
+    const id=el.dataset.id,r=row(id),c=cost(r),di=+id.split('-')[0];n++;
+    if(r.f==='Oui'||r.f==='Partiel')done++;
+    el.classList.toggle('off',!(r.f==='Oui'||r.f==='Partiel'));
+    el.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===r.f));
+    el.querySelectorAll('[data-k]').forEach(i=>{if(document.activeElement!==i)i.value=r[i.dataset.k]||''});
+    $('c'+id).textContent=eur(c);tot+=c;per[di]+=c;
+    if(r.w==='Externe')ext+=c;else if(r.w==='Interne')int+=c;else if(r.w==='Les deux'){ext+=c/2;int+=c/2}
+  });
+  $('tot').textContent=eur(tot);$('ext').textContent=eur(ext);$('int').textContent=eur(int);$('nb').textContent=done+' / '+n;
+  const mx=Math.max(1,...per);
+  $('bars').innerHTML=D.map(([dom],i)=>`<div class="row"><span>${esc(dom.split(',')[0])}</span><div class="track"><div class="fill" style="width:${per[i]/mx*100}%"></div></div><span class="v">${eur(per[i])}</span></div>`).join('');
+  D.forEach(([,us],i)=>{const k=us.filter((_,u)=>['Oui','Partiel'].includes(row(i+'-'+u).f)).length;$('m'+i).textContent=k+' pratiqué'+(k>1?'s':'')+' · '+eur(per[i])});
+  const dk=+S.dock||0;
+  $('cmp').textContent='Indiquez ce que vous faites aujourd\'hui : le total se met à jour en direct.';
+  save();
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const id=b.closest('.u').dataset.id,r=row(id);r.f=r.f===b.dataset.v?'':b.dataset.v;paint()});
+$('list').addEventListener('input',e=>{const i=e.target.closest('[data-k]');if(!i)return;row(i.closest('.u').dataset.id)[i.dataset.k]=i.value;paint()});
+[['site','site'],['taux','taux'],['obs','obs']].forEach(([id,k])=>{$(id).value=S[k]??'';$(id).addEventListener('input',e=>{S[k]=e.target.value;paint()})});
+$('toggle').addEventListener('click',e=>{const on=document.body.classList.toggle('hide-off');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Afficher tous les usages':'Masquer les usages non pratiqués'});
+$('openall').addEventListener('click',e=>{const ds=document.querySelectorAll('details.dom'),open=[...ds].some(d=>!d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Tout replier':'Tout déplier'});
+let armed=false;
+$('reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Confirmer l\'effacement';setTimeout(()=>{armed=false;e.target.textContent='Tout effacer'},4000);return}
+  armed=false;e.target.textContent='Tout effacer';S={rows:{},site:'',taux:50,dock:'',obs:''};['site','dock','obs'].forEach(i=>$(i).value='');$('taux').value=50;paint();paintRisks();$('msg').textContent='Grille effacée.'});
+
+function buildReport(){
+  const st={Oui:'Oui',Partiel:'Partiellement'};
+  let body='',tot=0,ext=0,int=0,done=0;
+  D.forEach(([dom,us],di)=>{
+    const rs=us.map(([n],ui)=>[n,row(di+'-'+ui)]).filter(([,r])=>r.f==='Oui'||r.f==='Partiel');
+    if(!rs.length)return;let sub=0;
+    const tr=rs.map(([n,r])=>{const c=cost(r);sub+=c;done++;
+      if(r.w==='Externe')ext+=c;else if(r.w==='Interne')int+=c;else if(r.w==='Les deux'){ext+=c/2;int+=c/2}
+      return`<tr><td>${esc(n)}</td><td>${st[r.f]}</td><td>${esc(r.w||'—')}</td><td class="n">${r.q?esc(r.q):'—'}</td><td class="n">${r.c?eur(+r.c):'—'}</td><td class="n">${r.h?esc(r.h)+' h':'—'}</td><td class="n">${eur(c)}</td></tr>`}).join('');
+    tot+=sub;
+    body+=`<h2>${esc(dom)}</h2><table><thead><tr><th>Usage</th><th>Pratiqué</th><th>Réalisé par</th><th class="n">Fois / an</th><th class="n">€ / fois</th><th class="n">Heures int.</th><th class="n">Coût annuel</th></tr></thead><tbody>${tr}<tr class="sub"><td colspan="6">Sous-total</td><td class="n">${eur(sub)}</td></tr></tbody></table>`;
+  });
+  const dk=+S.dock||0,n=D.reduce((a,[,u])=>a+u.length,0);
+  $('report').innerHTML=`<div class="r-head"><div><div class="r-k">HOKTA · Diagnostic des usages drone</div><h1>${esc(S.site||'Carrière')}</h1><div>Relevé du ${new Date().toLocaleDateString('fr-FR')} · coût horaire interne retenu : ${eur(+S.taux||0)}</div></div></div>
+<div class="r-kpis"><div class="main"><span>Coût annuel actuel</span><b>${eur(tot)}</b></div><div><span>En externe</span><b>${eur(ext)}</b></div><div><span>En interne</span><b>${eur(int)}</b></div><div><span>Usages pratiqués</span><b>${done} / ${n}</b></div></div>
+${dk?`<div class="r-cmp">Coût annuel du Dock retenu : <b>${eur(dk)}</b> · écart : <b>${eur(tot-dk)}</b> ${tot>=dk?'en faveur du Dock':'à couvrir par les autres gains (temps, sinistres évités)'}</div>`:''}
+${body||'<p>Aucun usage renseigné.</p>'}
+${S.obs?`<h2>Observations</h2><div class="r-obs">${esc(S.obs)}</div>`:''}
+<p class="r-foot">Coût annuel = fréquence × (coût par intervention + heures internes × coût horaire). Montants déclarés par l'exploitant. Ce relevé ne chiffre pas les gains non quantifiés (sécurité, sinistres évités, conformité).</p>`;
+}
+window.addEventListener('beforeprint',buildReport);
+const T=s=>String(s).replace(/[  ]/g,' ').replace(/…/g,'...').replace(/→/g,'>');
+function makePdf(){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=14;
+  const ink=[8,32,45],tom=[236,103,83],alb=[236,237,233],grey=[74,90,102];
+  let tot=0,ext=0,int=0,done=0;const groups=[];
+  D.forEach(([dom,us],di)=>{const rs=us.map(([n],ui)=>[n,row(di+'-'+ui)]).filter(([,r])=>r.f==='Oui'||r.f==='Partiel');if(!rs.length)return;let sub=0;
+    const body=rs.map(([n,r])=>{const c=cost(r);sub+=c;done++;if(r.w==='Externe')ext+=c;else if(r.w==='Interne')int+=c;else if(r.w==='Les deux'){ext+=c/2;int+=c/2}
+      return[T(n),r.f==='Oui'?'Oui':'Partiellement',T(r.w||'-'),r.q||'-',r.c?T(eur(+r.c)):'-',r.h?r.h+' h':'-',T(eur(c))]});
+    tot+=sub;groups.push([dom,body,sub])});
+  const n=D.reduce((a,[,u])=>a+u.length,0);
+  doc.setFillColor(...tom);doc.rect(0,0,W,4,'F');
+  doc.setTextColor(...grey);doc.setFontSize(9);doc.text('HOKTA  ·  DIAGNOSTIC DES USAGES DRONE',M,14);
+  doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(T(S.site||'Carrière'),M,23);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...grey);
+  doc.text(T('Relevé du '+new Date().toLocaleDateString('fr-FR')+'  ·  coût horaire interne retenu : '+eur(+S.taux||0)),M,29);
+  const k=[['Coût annuel actuel',eur(tot)],['En externe',eur(ext)],['En interne',eur(int)],['Usages pratiqués',done+' / '+n]],bw=(W-2*M-9)/4;
+  k.forEach(([l,v],i)=>{const x=M+i*(bw+3);doc.setFillColor(...(i?alb:ink));doc.roundedRect(x,34,bw,18,2,2,'F');
+    doc.setTextColor(...(i?grey:alb));doc.setFontSize(8.5);doc.text(T(l),x+3,40);
+    doc.setTextColor(...(i?ink:[255,255,255]));doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(T(v),x+3,48);doc.setFont('helvetica','normal')});
+  let y=60;const dk=+S.dock||0;
+  if(dk){doc.setFillColor(...tom);doc.rect(M,y-4,1.2,7,'F');doc.setTextColor(...ink);doc.setFontSize(10);
+    doc.text(T('Coût annuel du Dock retenu : '+eur(dk)+'  ·  écart : '+eur(tot-dk)+' '+(tot>=dk?'en faveur du Dock':'à couvrir par les autres gains')),M+4,y+1);y+=10}
+  if(!groups.length){doc.setTextColor(...ink);doc.text('Aucun usage renseigné.',M,y);y+=8}
+  groups.forEach(([dom,body,sub])=>{
+    if(y>260){doc.addPage();y=18}
+    doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(T(dom),M,y);doc.setFont('helvetica','normal');
+    doc.autoTable({startY:y+2,margin:{left:M,right:M},head:[['Usage','Pratiqué','Réalisé par','Fois/an','€/fois','Heures int.','Coût annuel']],
+      body:[...body,[{content:'Sous-total',colSpan:6,styles:{fontStyle:'bold'}},{content:T(eur(sub)),styles:{fontStyle:'bold'}}]],
+      styles:{font:'helvetica',fontSize:8.5,textColor:ink,cellPadding:1.8,lineColor:[214,216,210],lineWidth:{bottom:.2}},
+      headStyles:{fillColor:alb,textColor:ink,fontStyle:'bold'},
+      columnStyles:{0:{cellWidth:52},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}},theme:'plain'});
+    y=doc.lastAutoTable.finalY+9});
+  if(S.obs){if(y>250){doc.addPage();y=18}
+    doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(...ink);doc.text('Observations',M,y);doc.setFont('helvetica','normal');doc.setFontSize(9.5);
+    const L=doc.splitTextToSize(T(S.obs),W-2*M);L.forEach(l=>{y+=5;if(y>282){doc.addPage();y=18}doc.text(l,M,y)});y+=8}
+  doc.addPage();doc.setFillColor(...tom);doc.rect(0,0,W,4,'F');
+  doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Évaluation des risques potentiels',M,16);
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...grey);
+  doc.text(doc.splitTextToSize(T("Chiffres nationaux ou exemples publics, non spécifiques à ce site. Officiel : source publique ou réglementaire · Hypothèse : scénario HOKTA, à ajuster · Constat terrain : rapporté en rendez-vous."),W-2*M),M,22);
+  let rt=0;SC.forEach((sc,i)=>{if(!sc.nc&&RK(i).on!==false)rt+=rLoss(i)});
+  doc.setFillColor(...ink);doc.roundedRect(M,30,(W-2*M-4)/2,16,2,2,'F');doc.setFillColor(...tom);doc.roundedRect(M+(W-2*M+4)/2,30,(W-2*M-4)/2,16,2,2,'F');
+  doc.setFontSize(8.5);doc.setTextColor(...alb);doc.text(T("1 jour d'arrêt de production ("+(+P().t||0).toLocaleString('fr-FR')+' t/an, '+String(P().m).replace('.',',')+' €/t)'),M+3,35.5);
+  doc.setTextColor(...ink);doc.text(T('Si chaque incident retenu arrive une fois'),M+(W-2*M+4)/2+3,35.5);
+  doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(255,255,255);doc.text(T(eur(dayCost())),M+3,43);doc.setTextColor(...ink);doc.text(T(eur(rt)),M+(W-2*M+4)/2+3,43);doc.setFont('helvetica','normal');
+  doc.autoTable({startY:51,margin:{left:M,right:M,bottom:16},head:[['Risque','Scénario','Perte estimée','Ce que le Dock apporte','Fiabilité']],
+    body:R.map((x,i)=>{const sc=SC[i];const no=RK(i).on===false;
+      return[T(x.n),T(sc.nc?'-':sc.e+' : '+fmtJ(RK(i).j)+' j d\'arrêt'),T(sc.nc?'Non chiffré':(no?'Non retenu':eur(rLoss(i)))),T(x.d),T(x.r.map(k=>RL[k][1]).join(' + '))]}),
+    styles:{font:'helvetica',fontSize:8.5,textColor:ink,cellPadding:1.8,lineColor:[214,216,210],lineWidth:{bottom:.2},valign:'top'},
+    headStyles:{fillColor:alb,textColor:ink,fontStyle:'bold'},
+    columnStyles:{0:{cellWidth:36,fontStyle:'bold'},1:{cellWidth:44},2:{cellWidth:24,fontStyle:'bold',halign:'right'},3:{cellWidth:56},4:{cellWidth:22,textColor:grey,fontSize:7}},theme:'plain'});
+  doc.setFontSize(7);doc.setTextColor(...grey);doc.text(doc.splitTextToSize(T('Perte estimée = jours d\'arrêt × coût d\'un jour + coûts directs (hypothèses HOKTA à ajuster). Sources : Gendarmerie (UNPJ), Assurance Maladie, INRS, Santé publique France, BARPI / ARIA, Géorisques, Code de l\'environnement, Assemblée nationale.'),W-2*M),M,doc.lastAutoTable.finalY+4);
+  y=doc.lastAutoTable.finalY+12;if(y>255){doc.addPage();y=18}
+  const cl=doc.splitTextToSize(T("Le Dock installé pour les relevés, les cubatures et la surveillance traite aussi chacun de ces risques : les mêmes vols, le même équipement, les mêmes images. Rien à ajouter sur le site."),W-2*M-10);
+  const bh=12+cl.length*4.6;doc.setFillColor(...ink);doc.roundedRect(M,y,W-2*M,bh,2,2,'F');
+  doc.setTextColor(...alb);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Un seul Dock pour tout ça',M+5,y+7);
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(cl,M+5,y+13);
+  doc.setTextColor(...grey);doc.setFontSize(8);doc.text(doc.splitTextToSize(T("Le Dock aide à repérer, vérifier et documenter. Il ne remplace ni les mesures de prévention obligatoires ni l'intervention humaine."),W-2*M),M,y+bh+6);
+  const pages=doc.getNumberOfPages();
+  for(let p=1;p<=pages;p++){doc.setPage(p);doc.setFontSize(7.5);doc.setTextColor(...grey);
+    doc.text(doc.splitTextToSize(T("Coût annuel = fréquence × (coût par intervention + heures internes × coût horaire). Montants déclarés par l'exploitant. Les gains non chiffrés (sécurité, sinistres évités, conformité) ne sont pas inclus."),W-2*M-20),M,288);
+    doc.text(p+' / '+pages,W-M,288,{align:'right'})}
+  return doc.output('blob');
+}
+const pdfName=()=>'Diagnostic-drone-'+(S.site||'carriere').replace(/[^\w\-]+/g,'-')+'.pdf';
+function dlPdf(){const u=URL.createObjectURL(makePdf()),a=document.createElement('a');a.href=u;a.download=pdfName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$('pdf').addEventListener('click',()=>{if(!window.jspdf){$('msg').textContent='Chargement en cours, réessayez dans un instant.';return}try{dlPdf();$('msg').textContent='Compte rendu téléchargé.'}catch(e){$('msg').textContent='Le compte rendu n\'a pas pu être créé.'}});
+function summary(){const L=[];D.forEach(([dom,us],di)=>{us.forEach(([n],ui)=>{const r=row(di+'-'+ui);if(r.f==='Oui'||r.f==='Partiel')L.push(dom.split(',')[0]+' | '+n+' : '+r.f+(r.w?', '+r.w:'')+(r.q?', '+r.q+' fois/an':'')+(r.c?', '+r.c+' €/fois':'')+(r.h?', '+r.h+' h':'')+' = '+eur(cost(r))+'/an')})});return L.join('\n')||'Aucun usage renseigné'}
+function risksSummary(){return SC.map((sc,i)=>sc.nc?null:R[i].n+' : '+(RK(i).on===false?'non retenu':fmtJ(RK(i).j)+' j, '+eur(rLoss(i)))).filter(Boolean).join('\n')}
+$('fin-pdf')&&document.addEventListener('click',e=>{if(e.target.id==='fin-pdf')dlPdf()});
+$('fin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('fin-msg');
+  if(!f.reportValidity())return;
+  let tot=0,ext=0,int=0;document.querySelectorAll('.u').forEach(el=>{const r=row(el.dataset.id),c=cost(r);tot+=c;if(r.w==='Externe')ext+=c;else if(r.w==='Interne')int+=c;else if(r.w==='Les deux'){ext+=c/2;int+=c/2}});
+  let rt=0;SC.forEach((sc,i)=>{if(!sc.nc&&RK(i).on!==false)rt+=rLoss(i)});
+  const d={'form-name':'diagnostic','bot-field':f.elements['bot-field'].value,carriere:S.site||'',nom:f.elements.nom.value,societe:f.elements.societe.value,email:f.elements.email.value,telephone:f.elements.telephone.value,
+    cout_annuel:eur(tot),externe:eur(ext),interne:eur(int),cout_horaire:eur(+S.taux||0),jour_arret:eur(dayCost()),pertes_risques:eur(rt),
+    tonnage:String(P().t),marge:String(P().m),usages:summary(),risques:risksSummary(),remarques:S.obs||'',consentement:'oui'};
+  m.textContent='Envoi en cours…';$('fin-b').disabled=true;
+  let blob=null;try{if(window.jspdf)blob=makePdf()}catch(_){}
+  const fd=new FormData();Object.entries(d).forEach(([k,v])=>fd.append(k,v));
+  if(blob)fd.append('compte_rendu',new File([blob],pdfName(),{type:'application/pdf'}));
+  try{const r=await fetch('/',{method:'POST',body:fd});
+    if(!r.ok)throw new Error(r.status);
+    if(blob){try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=pdfName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(_){}}
+    f.hidden=true;$('fin-ok').hidden=false;try{sessionStorage.removeItem(K)}catch(_){}}
+  catch(err){m.textContent='L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez, ou téléchargez votre compte rendu.';$('fin-b').disabled=false}
+});
+paint();paintRisks();
+}
+</script>
+
+
+</body></html>
